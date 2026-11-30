@@ -1,3 +1,6 @@
+Unicode true
+SetCompressor /SOLID lzma
+
 !include "MUI2.nsh"
 !include FileFunc.nsh
 !insertmacro GetParameters
@@ -20,8 +23,6 @@ Icon "Notepad4_Installer.ico"
 
 UninstallIcon "Notepad4_Installer.ico"
 OutFile "notepad4_${RELEASEVERSION}-install.exe"
-
-SetCompressor /SOLID /FINAL lzma
 
 InstallDir "$PROGRAMFILES64\Notepad4"
 InstallDirRegKey HKLM "Software\Notepad4" "Install_Dir"
