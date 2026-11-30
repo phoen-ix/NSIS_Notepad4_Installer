@@ -4,7 +4,7 @@
 # then scripts/docs-tour.ps1 clicks through every page via UI Automation. The tour really
 # installs Notepad4 (Program Files, HKLM, Start menu) and uninstalls it again, so it refuses
 # to run without DOCS_TOUR_INSTALL=1. Meant for throwaway machines: the docs-screenshots and
-# CI workflows run it on windows-latest.
+# CI workflows run it on windows-2025 (CI also on windows-2022).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
