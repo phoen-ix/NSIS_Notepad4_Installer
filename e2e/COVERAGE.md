@@ -7,7 +7,7 @@ because the installer takes a different branch from Windows 11 (build 22000) on.
 How the rows were extracted (2026-10-31, 26 hits):
 
 ```sh
-grep -nE '^\s*(!insertmacro MUI_(UN)?PAGE_|!define MUI_ABORTWARNING|InstType |Section |MessageBox |\$\{GetOptions\}|\$\{If\} \$\{AtLeastWin11\})' Notepad4_en_x64_*.nsi
+grep -nE '^\s*(!insertmacro MUI_(UN)?PAGE_|!define MUI_ABORTWARNING|InstType |Section |MessageBox |\$\{GetOptions\}|\$\{If\} \$\{AtLeastWin11\})' Notepad4_en_x64.nsi
 grep -nE 'Status=|"(OK|FAIL)"' check_update.ps1 download_update.ps1
 ```
 

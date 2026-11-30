@@ -92,7 +92,7 @@ was replaced, it is restored (on Windows 11 the Windows Notepad app package is r
 Compile with NSIS 3 (Windows, or Linux with `apt install nsis`):
 
 ```
-makensis -WX Notepad4_en_x64_v26.10r6392.nsi
+makensis -WX Notepad4_en_x64.nsi
 ```
 
 This writes `notepad4_en_x64_v26.10r6392-install.exe` next to the script (git-ignored). The script
@@ -127,7 +127,7 @@ The tests really install Notepad4, replace Windows Notepad for a while and unins
 
 ## Updating to a new Notepad4 release
 
-The version is part of the script name, the payload folder name and two defines; the installer file name
+The version is part of the payload folder name and two defines in the script; the installer file name
 follows from them.
 
 1. Download `Notepad4_en_x64_<version>.zip` (not the `HD` build) from the
@@ -139,13 +139,12 @@ follows from them.
    - Give `License.txt` a UTF-8 BOM (`printf '\xef\xbb\xbf' | cat - License.txt > l && mv l License.txt`),
      otherwise the license page shows `Â©`; the screenshot tour checks it.
    - If the release's file set changed, adjust the `File`, `CopyFiles` and `Delete` lines in the script.
-3. `git mv Notepad4_en_x64_<old>.nsi Notepad4_en_x64_<new>.nsi` and update the defines at the top:
+3. Update the defines at the top of `Notepad4_en_x64.nsi`:
    `BUNDLED_VERSION` must equal the GitHub release tag exactly (e.g. `v26.10r6392`; the online fetch
    compares the two), `RELEASEVERSION` is `en_x64_<tag>`.
 4. Replace every `<old>` in this README (`grep -n <old> README.md`): bundled version, silent-install and
-   build output file names, build command, `License.txt` link.
-5. `makensis -WX Notepad4_en_x64_<new>.nsi` must pass. The workflows find the script as
-   `Notepad4_en_x64_*.nsi` and need no change.
+   build output file names, `License.txt` link.
+5. `makensis -WX Notepad4_en_x64.nsi` must pass. The workflows and scripts need no change.
 
 ## Screenshots
 

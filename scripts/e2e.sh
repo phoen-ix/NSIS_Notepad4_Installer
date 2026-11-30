@@ -18,14 +18,13 @@ trap 'rm -rf "$work" || true' EXIT
 winpath() { if command -v cygpath >/dev/null; then cygpath -w "$1"; else printf '%s\n' "$1"; fi; }
 build() { makensis -WX -V2 "$(winpath "$1")" "-XOutFile \"$(winpath "$2")\""; }
 
-nsi=(Notepad4_en_x64_*.nsi)
-build "${nsi[0]}" "$work/notepad4-install.exe"
+build Notepad4_en_x64.nsi "$work/notepad4-install.exe"
 mkdir "$work/fixture"
-cp -r "${nsi[0]}" psexec.nsh Notepad4_Installer.ico check_update.ps1 download_update.ps1 Notepad4_en_x64_*/ "$work/fixture/"
+cp -r Notepad4_en_x64.nsi psexec.nsh Notepad4_Installer.ico check_update.ps1 download_update.ps1 Notepad4_en_x64_*/ "$work/fixture/"
 api=https://api.github.com/repos/zufuliu/notepad4/releases/latest
 grep -qF "$api" check_update.ps1 || { echo "e2e: check_update.ps1 no longer asks $api; update the fixture build" >&2; exit 1; }
 sed -i "s|$api|http://127.0.0.1:$port/latest.json|" "$work/fixture/check_update.ps1"
-build "$work/fixture/${nsi[0]}" "$work/notepad4-fixture.exe"
+build "$work/fixture/Notepad4_en_x64.nsi" "$work/notepad4-fixture.exe"
 
 case "$(uname -s)" in
   MINGW* | MSYS* | CYGWIN*) ;;

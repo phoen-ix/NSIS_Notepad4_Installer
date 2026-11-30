@@ -8,7 +8,7 @@ user and maintainer guide.
 ## Commands
 
 ```
-makensis -WX -V2 Notepad4_en_x64_*.nsi "-XOutFile \"$RUNNER_TEMP/notepad4-install.exe\""   # ci.yml compile
+makensis -WX -V2 Notepad4_en_x64.nsi "-XOutFile \"$RUNNER_TEMP/notepad4-install.exe\""   # ci.yml compile
 E2E_INSTALL=1 bash scripts/e2e.sh                       # Windows throwaway VM only; elsewhere compiles and stops
 DOCS_TOUR_INSTALL=1 bash scripts/docs-screenshots.sh    # Windows throwaway VM only: the screenshot tour
 fleet check NSIS_Notepad4_Installer
@@ -16,7 +16,7 @@ fleet check NSIS_Notepad4_Installer
 
 ## Layout
 
-- `Notepad4_en_x64_<version>.nsi` - the installer; `psexec.nsh` - PowerShell exec macros.
+- `Notepad4_en_x64.nsi` - the installer; `psexec.nsh` - PowerShell exec macros.
 - `Notepad4_en_x64_<version>/` - the bundled Notepad4 release files (six, from upstream's zip).
 - `check_update.ps1`, `download_update.ps1` - the online fetch, embedded and run from `$PLUGINSDIR`.
 - `e2e/` - PowerShell e2e tests (`COVERAGE.md` maps features to tests); `scripts/` - `e2e.sh`,
@@ -25,7 +25,7 @@ fleet check NSIS_Notepad4_Installer
 ## Conventions
 
 - Conventional Commits.
-- A new Notepad4 release follows README "Updating to a new Notepad4 release" (script and folder
+- A new Notepad4 release follows README "Updating to a new Notepad4 release" (folder
   renamed, `BUNDLED_VERSION` equal to the GitHub tag, `License.txt` with a UTF-8 BOM).
 - `.nsi`, `.nsh` and `.ps1` check out CRLF; the bundled release folder is `-text` (byte for byte).
 

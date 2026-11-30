@@ -23,7 +23,6 @@ work=$(mktemp -d)
 trap 'rm -rf "$work" || true' EXIT  # a failed tour can leave the installer running
 
 installer=$(cygpath -w "$work/notepad4-install.exe")
-nsi=(Notepad4_en_x64_*.nsi)
-makensis -WX -V2 "${nsi[0]}" "-XOutFile \"$installer\""
+makensis -WX -V2 Notepad4_en_x64.nsi "-XOutFile \"$installer\""
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/docs-tour.ps1 \
   -Installer "$installer" -OutDir "$(cygpath -w "$(cd "$out" && pwd)")"

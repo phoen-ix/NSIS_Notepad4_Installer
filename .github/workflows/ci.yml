@@ -23,7 +23,7 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends nsis
 
       - name: Compile the installer (warnings are errors)
-        run: makensis -WX -V2 Notepad4_en_x64_*.nsi "-XOutFile \"$RUNNER_TEMP/notepad4-install.exe\""
+        run: makensis -WX -V2 Notepad4_en_x64.nsi "-XOutFile \"$RUNNER_TEMP/notepad4-install.exe\""
 
   e2e:
     # scripts/e2e.sh on throwaway runners: the screenshot tour as the page sweep, then the silent

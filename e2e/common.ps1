@@ -3,7 +3,7 @@
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot
 $payload = (Get-Item "$repo\Notepad4_en_x64_*" | Where-Object PSIsContainer).FullName  # the bundled files
-$version = [regex]::Match((Get-Content "$repo\Notepad4_en_x64_*.nsi" -Raw), '!define BUNDLED_VERSION "(.+?)"').Groups[1].Value
+$version = [regex]::Match((Get-Content "$repo\Notepad4_en_x64.nsi" -Raw), '!define BUNDLED_VERSION "(.+?)"').Groups[1].Value
 $payloadFiles = 'Notepad4.exe', 'matepath.exe', 'Notepad4.ini', 'matepath.ini', 'Notepad4 DarkTheme.ini', 'License.txt'
 $dir = "$env:ProgramFiles\Notepad4"
 $key = 'HKLM:\SOFTWARE\WOW6432Node\Notepad4'  # the 32-bit installer writes the 32-bit view
