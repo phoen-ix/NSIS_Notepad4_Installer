@@ -22,7 +22,7 @@ replace Windows Notepad.
 
 The current installer bundles **Notepad4 v26.10r6392** (English, x64).
 
-## Usage
+## Quick start
 
 ### Interactive Installation
 
@@ -167,6 +167,6 @@ CI runs the same tour as part of the [E2E](#e2e) suite on every push (artifacts 
 
 ## License
 
-The installer script is MIT-licensed ([LICENSE](LICENSE)). Notepad4 and matepath are distributed under
-their own license, shown on the installer's first page
+MIT - see [LICENSE](LICENSE); that covers the installer script. Notepad4 and matepath are distributed
+under their own license, shown on the installer's first page
 ([`License.txt`](Notepad4_en_x64_v26.10r6392/License.txt)).
