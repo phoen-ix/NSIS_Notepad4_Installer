@@ -35,6 +35,8 @@ fleet check NSIS_Notepad4_Installer
 - The online fetch keeps every file in `$PLUGINSDIR`, never `%TEMP%`, and installs a download only
   if its SHA-256 matches the release asset's digest; a missing digest is a rejection.
 - `makensis -WX`: a warning is a failure.
+- Machine-wide only, no MultiUser (the fleet standard's exception): replacing Notepad needs HKLM Image File
+  Execution Options and `Remove-AppxPackage`, which a per-user install cannot do.
 - e2e and the screenshot tour really install and replace Windows Notepad: they refuse to run
   without `E2E_INSTALL=1` / `DOCS_TOUR_INSTALL=1`. CI runs e2e on windows-2022 (pre-Windows 11
   branch) and windows-2025 (Windows 11 branch).
